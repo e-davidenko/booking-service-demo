@@ -1,0 +1,68 @@
+.incident-intro { color: var(--muted); margin: -12px 0 24px; }
+#incident-search, .incident-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+}
+#incident-search { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+#incident-search > div { flex: 1 1 300px; }
+#incident-search label { display: block; padding: 0; border: 0; margin-bottom: 6px; font-size: 14px; }
+#incident-search input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: text;
+}
+.secondary {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+}
+.secondary:hover { background: #eaf3ee; }
+#incident-status:not(:empty), #incident-error:not(:empty) { margin-top: 16px; }
+#incident-error { color: #a42626; }
+#incident-list { display: grid; gap: 14px; margin-top: 20px; }
+.incident-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+.incident-heading p, dt { color: var(--muted); font-size: 14px; }
+.incident-card dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 12px; }
+.incident-card dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+.incident-diagnostic { background: var(--paper); padding: 12px 14px; border-radius: 10px; }
+.incident-diagnostic pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0 0; font-size: 13px; }
+#incident-pages { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.incident-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+#incident-search + .tabs { margin-top: 16px; }
+
+#handle-dialog {
+  width: min(460px, calc(100vw - 32px));
+  border: 1px solid var(--line);
+}
+#handle-dialog form { padding: clamp(20px, 5vw, 30px); }
+.handle-symbol {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: #fff1d9;
+  color: #88510e;
+  font-size: 23px;
+  font-weight: 750;
+}
+#handle-description { margin-top: 9px; color: var(--muted); overflow-wrap: anywhere; }
+#handle-room { color: var(--ink); }
+.handle-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 24px;
+}
+@media (max-width: 400px) {
+  .handle-actions > button { flex: 1 1 100%; }
+}

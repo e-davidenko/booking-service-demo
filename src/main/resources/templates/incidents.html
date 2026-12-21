@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Инциденты · Среда</title>
+  <link rel="stylesheet" href="/panel.css">
+  <link rel="stylesheet" href="/incidents.css">
+  <script defer src="/incidents.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/">Среда</a>
+    <nav aria-label="Разделы"><a href="/">Переговорные</a><a href="/admin/incidents" aria-current="page">Инциденты</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Инциденты доставки</h1>
+  <p class="incident-intro">Уведомления, для которых закончились автоматические попытки доставки.</p>
+  <form id="incident-search">
+    <div>
+      <label for="booking-id">ID бронирования</label>
+      <input id="booking-id" type="text" spellcheck="false" autocomplete="off" placeholder="Например, 527c590b-…"
+             pattern="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+             title="Введите ID бронирования в формате UUID">
+    </div>
+    <button class="primary">Найти</button>
+    <button type="button" class="secondary" id="refresh-incidents">Обновить</button>
+  </form>
+  <div class="tabs" role="group" aria-label="Статус инцидентов">
+    <button type="button" id="open-incidents" aria-pressed="true">Открытые</button>
+    <button type="button" id="handled-incidents" aria-pressed="false">Обработаны вручную</button>
+  </div>
+  <p id="incident-status" role="status"></p>
+  <p id="incident-error" role="alert"></p>
+  <div id="incident-list"></div>
+  <div id="incident-pages" hidden>
+    <button class="secondary" id="previous-page">Назад</button>
+    <span id="page-number"></span>
+    <button class="secondary" id="next-page">Далее</button>
+  </div>
+</main>
+<template id="incident-card">
+  <article class="incident-card">
+    <div class="incident-heading">
+      <div><h2 data-field="roomName"></h2><p data-field="bookingStatus"></p></div>
+      <div class="incident-actions">
+        <button class="secondary" type="button" data-action="retry">Повторить доставку</button>
+        <button class="secondary" type="button" data-action="handle">Обработать вручную</button>
+      </div>
+    </div>
+    <dl>
+      <div><dt>Инцидент</dt><dd data-field="incidentAt"></dd></div>
+      <div data-handled hidden><dt>Обработан вручную</dt><dd data-field="handledAt"></dd></div>
+      <div><dt>Попыток доставки</dt><dd data-field="attempts"></dd></div>
+      <div><dt>ID бронирования</dt><dd data-field="bookingId"></dd></div>
+      <div><dt>ID уведомления</dt><dd data-field="id"></dd></div>
+    </dl>
+    <div class="incident-diagnostic"><strong>Последняя ошибка</strong><pre data-field="lastError"></pre></div>
+  </article>
+</template>
+<dialog id="handle-dialog" aria-labelledby="handle-title" aria-describedby="handle-description">
+  <form method="dialog">
+    <span class="handle-symbol" aria-hidden="true">!</span>
+    <h2 id="handle-title">Обработать инцидент вручную?</h2>
+    <p id="handle-description">Инцидент по комнате <strong id="handle-room"></strong> закроется без повторной отправки уведомления.</p>
+    <div class="handle-actions">
+      <button class="secondary" value="cancel" autofocus>Отмена</button>
+      <button class="primary" value="handle">Обработать вручную</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Переговорные · Среда</title>
+  <link rel="stylesheet" href="/panel.css">
+  <script defer src="/panel.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/></symbol>
+  <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.3"/><path d="M2 20v-1a7 5 0 0 1 14 0v1m0-15a3.3 3.3 0 0 1 0 6.3M22 20v-1a6 5 0 0 0-4-4.8"/></symbol>
+  <symbol id="floor" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</svg>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#rooms" aria-label="Среда, поиск комнат">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#087659"/><path fill="#fff" d="M8 11 19 5v21L8 31z"/><path fill="#adf2c8" d="m21 10 7-4v20l-7 4z"/></svg>Среда
+    </a>
+    <nav><a href="#rooms">Переговорные</a><a href="#mine">Мои бронирования</a><a href="/admin/incidents">Инциденты</a></nav>
+    <div class="profile"><span class="avatar">АМ</span><div>Алексей Морозов<small>Тестовый профиль</small></div></div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="rooms">
+    <h1>Переговорные</h1>
+    <form id="filters">
+      <label class="date-field">
+        <svg><use href="#calendar"/></svg><span>Дата<span id="day"></span></span>
+        <input id="date" type="date" aria-label="Дата встречи" required>
+        <svg class="chev"><use href="#down"/></svg>
+      </label>
+      <label><svg><use href="#clock"/></svg><span>Начало<input type="time" id="start" required lang="ru"></span></label>
+      <label><svg><use href="#clock"/></svg><span>Конец<input type="time" id="end" required lang="ru"></span></label>
+      <button class="primary"><svg><use href="#search"/></svg>Найти комнаты</button>
+    </form>
+    <div class="toolbar">
+      <h2 id="count" aria-live="polite">Ищем комнаты…</h2>
+      <div class="modes" role="group" aria-label="Вид списка">
+        <button aria-pressed="true" aria-label="Сетка" title="Сетка"><svg><use href="#grid"/></svg></button>
+        <button aria-pressed="false" aria-label="Список" title="Список"><svg><use href="#list"/></svg></button>
+      </div>
+    </div>
+    <div id="results" class="grid"></div>
+  </section>
+  <section id="mine" hidden>
+    <h1>Мои бронирования</h1>
+    <div class="tabs"><button aria-pressed="true">Подтверждённые</button><button aria-pressed="false">Отменённые</button></div>
+    <div id="history" class="rows"></div>
+  </section>
+</main>
+<dialog aria-labelledby="dialog-title">
+  <form method="dialog"><button class="close" aria-label="Закрыть"><svg><use href="#close"/></svg></button></form>
+  <div class="photo"></div>
+  <div class="body">
+    <h2 id="dialog-title"></h2>
+    <strong id="summary"></strong>
+    <p id="details"></p>
+    <div id="warning" role="alert"></div>
+    <div class="actions"><button id="back">Назад</button><button id="confirm" class="primary"></button></div>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden><svg><use href="#check"/></svg><span></span></div>
+</body>
+</html>
