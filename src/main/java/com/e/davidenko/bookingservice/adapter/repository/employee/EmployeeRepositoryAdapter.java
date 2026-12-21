@@ -8,7 +8,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 @RequiredArgsConstructor
 public class EmployeeRepositoryAdapter implements EmployeeRepository {
-    private final EmployeeJpaRepository employees;
+    private final EmployeeMongoRepository employees;
 
     @Override
     public boolean exists(EmployeeId id) {

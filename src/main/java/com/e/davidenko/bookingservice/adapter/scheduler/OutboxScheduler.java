@@ -14,7 +14,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 @Slf4j
 @RequiredArgsConstructor
 public class OutboxScheduler {
-    private final NotificationOutboxRepository outbox;
+    private final NotificationOutboxRepository outboxRepository;
     private final NotificationClient client;
     private final int batchSize;
     private final int maxAttempts;
@@ -26,32 +26,39 @@ public class OutboxScheduler {
     @Scheduled(fixedDelayString = "${booking.notifications.poll-delay-ms:5000}")
     public void publish() {
         for (int i = 0; i < batchSize && !Thread.currentThread().isInterrupted(); i++) {
-            var next = outbox.claim();
+            var next = outboxRepository.claim();
             if (next.isEmpty()) {
                 return;
             }
             var event = next.get();
-            try {
-                client.send(event.id(), event.payload());
-            } catch (RuntimeException failure) {
-                handleFailure(event, failure);
+            if (processEvent(event)) {
                 continue;
             }
-            if (!outbox.complete(event)) {
+            if (!outboxRepository.complete(event)) {
                 log.warn("Lost lease after sending notification {}", event.id());
             }
         }
     }
 
+    private boolean processEvent(Delivery event) {
+        try {
+            client.send(event.id(), event.payload());
+        } catch (RuntimeException failure) {
+            handleFailure(event, failure);
+            return true;
+        }
+        return false;
+    }
+
     private void handleFailure(Delivery event, RuntimeException failure) {
         if (event.attempt() < maxAttempts || Thread.currentThread().isInterrupted()) {
-            boolean rescheduled = outbox.retry(event, failure.toString());
+            boolean rescheduled = outboxRepository.retry(event, failure.toString());
             log.warn("Notification {} attempt {} failed, rescheduled={}", event.id(),
                     event.attempt(), rescheduled, failure);
             return;
         }
 
-        if (outbox.recordIncident(event, failure.toString())) {
+        if (outboxRepository.recordIncident(event, failure.toString())) {
             log.error("Notification {} requires attention after {} attempts", event.id(), event.attempt(), failure);
         } else {
             log.warn("Lost lease before recording incident for notification {}", event.id());

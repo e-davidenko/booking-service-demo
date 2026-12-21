@@ -18,20 +18,20 @@ import org.springframework.stereotype.Service;
 @Service
 @RequiredArgsConstructor
 public class CreateBookingUseCaseImpl implements CreateBookingUseCase {
-    private final BookingRepository bookings;
-    private final EmployeeRepository employees;
+    private final BookingRepository bookingRepository;
+    private final EmployeeRepository employeeRepository;
 
     @Override
     public CreateBookingResult create(CreateBookingParams params) {
         var code = RoomCode.of(params.roomCode());
         var owner = EmployeeId.of(params.employeeId());
         var slot = TimeSlot.of(params.from(), params.to());
-        var availability = bookings.getAvailability(code, slot.getFrom().toLocalDate());
+        var availability = bookingRepository.getAvailability(code, slot.getFrom().toLocalDate());
 
-        if (availability.room().getArchived()) {
+        if (Boolean.TRUE.equals(availability.room().getArchived())) {
             throw RoomError.roomArchived(code.getValue());
         }
-        if (!employees.exists(owner)) {
+        if (!employeeRepository.exists(owner)) {
             throw EmployeeError.employeeNotFound(owner.getValue());
         }
         if (!availability.isAvailable(slot)) {
@@ -39,7 +39,7 @@ public class CreateBookingUseCaseImpl implements CreateBookingUseCase {
         }
 
         var booking = Booking.createBooking(availability.room(), slot, owner);
-        bookings.add(booking, availability.version());
+        bookingRepository.add(booking, availability.version());
         return new CreateBookingResult(booking.getId().getValue().toString());
     }
 }

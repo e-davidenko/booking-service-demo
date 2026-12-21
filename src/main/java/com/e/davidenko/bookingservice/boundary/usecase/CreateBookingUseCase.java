@@ -11,7 +11,7 @@ import com.e.davidenko.bookingservice.boundary.model.booking.create.CreateBookin
  */
 public interface CreateBookingUseCase {
     /**
-     * Сохраняет бронь и событие создания в одной транзакции. Доставка уведомления асинхронна.
+     * Сохраняет бронь и событие создания. Доставка уведомления асинхронна.
      * При конфликте версии расписания повторная попытка требует новой проверки доступности.
      *
      * @throws com.e.davidenko.bookingservice.shared.CodedException если данные некорректны,

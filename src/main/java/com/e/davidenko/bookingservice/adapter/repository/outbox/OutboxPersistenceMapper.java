@@ -12,10 +12,14 @@ import java.util.UUID;
 class OutboxPersistenceMapper {
     private final ObjectMapper json;
 
-    BookingOutboxEntity toEntity(UUID bookingId, DomainEvent event) {
-        return BookingOutboxEntity.builder()
+    BookingOutboxDocument toDocument(UUID bookingId, DomainEvent event) {
+        var eventType = event.getClass().getSimpleName();
+        return BookingOutboxDocument.builder()
+                .id(UUID.randomUUID())
+                .status("BookingCreated".equals(eventType) ? "PENDING" : "SKIPPED")
+                .nextAttemptAt(event.occurredAt())
                 .bookingId(bookingId)
-                .eventType(event.getClass().getSimpleName())
+                .eventType(eventType)
                 .occurredAt(event.occurredAt())
                 .payload(json.writeValueAsString(event))
                 .build();

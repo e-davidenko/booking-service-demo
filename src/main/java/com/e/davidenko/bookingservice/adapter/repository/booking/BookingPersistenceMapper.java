@@ -13,8 +13,8 @@ import org.springframework.stereotype.Component;
 @Component
 class BookingPersistenceMapper {
 
-    BookingEntity toEntity(Booking booking) {
-        return BookingEntity.builder()
+    BookingDocument toDocument(Booking booking) {
+        return BookingDocument.builder()
                 .id(booking.getId().getValue())
                 .status(booking.getStatus())
                 .roomId(booking.getRoom().getId().getValue())
@@ -27,7 +27,7 @@ class BookingPersistenceMapper {
     }
 
     /** Восстанавливает бронь из сохранённого снимка, даже если комната уже удалена. */
-    Booking toDomain(BookingEntity entity) {
+    Booking toDomain(BookingDocument entity) {
         var room = BookedRoom.of(RoomId.of(entity.getRoomId()), RoomCode.of(entity.getRoomCode()),
                 RoomName.of(entity.getRoomName()));
         return Booking.restore(BookingId.of(entity.getId()), room,
