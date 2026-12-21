@@ -4,7 +4,7 @@ spring:
   application:
     name: booking-service
   mongodb:
-    uri: ${MONGODB_URI:mongodb://localhost:27017/booking?replicaSet=rs0&directConnection=true}
+    uri: ${MONGODB_URI:mongodb://localhost:${MONGODB_PORT:27017}/booking?replicaSet=rs0&directConnection=true}
     representation:
       uuid: standard
 
