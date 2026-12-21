@@ -1,0 +1,14 @@
+spring:
+  profiles:
+    default: demo
+  application:
+    name: booking-service
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+booking:
+  notifications:
+    poll-delay-ms: 5000
+    batch-size: 20
+    max-attempts: 1
